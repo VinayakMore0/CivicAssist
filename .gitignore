@@ -1,0 +1,28 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+/.cache
+client/node_modules/
+server/node_modules/
+client/.env
+server/.env
+uploads/
+/.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-error.log
+*.log
+
+# Editor folders
+.vscode/
+.idea/
+
+# Test/coverage
+coverage/
+
+# Misc
+logs/
+.env.test

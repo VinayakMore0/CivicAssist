@@ -1,0 +1,45 @@
+/* ---------------------------------------------------------------------------
+   Dark mode
+
+   How it works: when <html data-theme="dark"> is set, the whole page is colour-inverted
+   (white becomes a soft near-black) and hue-rotated back, so every colour keeps roughly its
+   original hue. Photos are inverted a second time so they look normal.
+   Because it works on the final rendered page, it covers every component, including colours
+   that are written directly inside the components.
+   --------------------------------------------------------------------------- */
+
+html[data-theme='dark'] {
+  filter: invert(0.92) hue-rotate(180deg);
+  background-color: #ffffff; /* turns into a soft dark grey once inverted */
+}
+
+/* Photos, thumbnails, previews and videos keep their natural colours */
+html[data-theme='dark'] img,
+html[data-theme='dark'] video,
+html[data-theme='dark'] picture {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ...except map tiles: leaving them inverted gives a dark map that matches the page.
+   (Marker icons are <img> too, so the rule above flips them back to normal.) */
+html[data-theme='dark'] img.leaflet-tile {
+  filter: none;
+}
+
+/* Modal backdrops are a dark veil in light mode; this keeps them a dark veil after inversion */
+html[data-theme='dark'] [role='dialog'] {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Printing should always look normal */
+@media print {
+  html[data-theme='dark'],
+  html[data-theme='dark'] img,
+  html[data-theme='dark'] video,
+  html[data-theme='dark'] picture {
+    filter: none;
+  }
+  .theme-toggle {
+    display: none !important;
+  }
+}
